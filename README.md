@@ -1,25 +1,25 @@
-# credit to DGTR 
 
-https://codeberg.org/DGTR/mad60he-linux/raw/branch/main/README.md
 
-# Device Access for Madlions Web Driver under Linux
+# Device Access for mchose Web Driver under Linux
 
 ## Overview of udev Rules
 
 udev rules are Linux settings that control how devices, like keyboards or USB drives, are managed when connected. They define permissions and actions, ensuring only authorized users can access specific hardware.
 
-## udev Rules for Madlions MAD60HE
+## udev Rules for mchose g3 mouse
+you can check your current mouse idVendor by typing `lsusb` with format <vendor id>:<product id>
 
-To configure the Madlions MAD60HE keyboard, create a file named `70-madlions.rules` in the `/etc/udev/rules.d/` directory with the following content:
+To configure the mchose g3 mouse, create a file named `99-mouse-mchose.rules` in the `/etc/udev/rules.d/` directory with the following content:
 
 ```
-# Madlions udev rule
+# mchose udev rule
 
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", TAG+="uaccess"
-SUBSYSTEM=="usb", ATTRS{idVendor}=="373b", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3837", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="3837", TAG+="uaccess"
+
 ```
 
-This must be done with root access since the `/etc/udev/` folder is write protected. The number in the `70-madlions.rules` decides the order of precedence of execution. So rules that are supposed to executed earlier will be named with a number less than 70. 
+This must be done with root access since the `/etc/udev/` folder is write protected. The number in the `99-mouse-mchose.rules` decides the order of precedence of execution. So rules that are supposed to executed earlier will be named with a number less than 99. 
 
 
 
